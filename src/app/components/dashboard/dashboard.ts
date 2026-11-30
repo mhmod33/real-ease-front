@@ -2,6 +2,8 @@ import { Component } from '@angular/core';
 import * as Highcharts from 'highcharts';
 import 'highcharts/modules/map';
 import { Router, RouterLink } from '@angular/router';
+import { DashboardService } from '../../services/dashboard.service';
+import {ChangeDetectorRef} from '@angular/core';
 @Component({
   selector: 'app-dashboard',
   imports: [RouterLink],
@@ -9,7 +11,20 @@ import { Router, RouterLink } from '@angular/router';
   styleUrl: './dashboard.css',
 })
 export class Dashboard {
-  constructor(private router: Router) {
+  kpiCards:{
+    "totalRevenue": 0,
+    "totalClients": 0,
+    "realEstateForSale": 0
+  }={
+    "totalRevenue": 0,
+    "totalClients": 0,
+    "realEstateForSale": 0
+  }
+
+  constructor(private router: Router,
+    private dashboardService:DashboardService,
+    private cdr: ChangeDetectorRef
+  ) {
     (async () => {
 
     const topology = await fetch(
@@ -187,11 +202,22 @@ export class Dashboard {
 ]
 });
 })();
-
-
-
   }
-
+  ngOnInit(){
+    this.getKpiCard();
+  }
+  getKpiCard(){
+    this.dashboardService.kpiCards().subscribe({
+      next:(res)=>{
+        console.log(res)
+        this.kpiCards=res
+        console.log(this.kpiCards)
+        this.cdr.markForCheck();
+        this.cdr.detectChanges();
+      },
+      error:(err)=>{console.error(err)}
+    })
+  }
   goToAgent(id: string): void {
     this.router.navigate(['/agents', id]);
   }
