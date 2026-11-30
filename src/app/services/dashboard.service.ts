@@ -14,4 +14,10 @@ export class DashboardService {
   kpiCards():Observable<any>{
     return this.http.get<any>(`${this.apiUrl}dashboard/kpi-card`);
   }
+  singleCard():Observable<any>{
+    return this.http.get<any>(`${this.apiUrl}dashboard/properties-overview-card`);
+  }
+  getTopAgents():Observable<any>{
+    return this.http.get<any>(`${this.apiUrl}dashboard/top-agents`);
+  }
 }

@@ -21,6 +21,8 @@ export class Dashboard {
     "realEstateForSale": 0
   }
 
+  allProperties: number = 0;
+
   constructor(private router: Router,
     private dashboardService:DashboardService,
     private cdr: ChangeDetectorRef
@@ -205,13 +207,12 @@ export class Dashboard {
   }
   ngOnInit(){
     this.getKpiCard();
+    this.getSingleCard();
   }
   getKpiCard(){
     this.dashboardService.kpiCards().subscribe({
       next:(res)=>{
-        console.log(res)
         this.kpiCards=res
-        console.log(this.kpiCards)
         this.cdr.markForCheck();
         this.cdr.detectChanges();
       },
@@ -220,5 +221,24 @@ export class Dashboard {
   }
   goToAgent(id: string): void {
     this.router.navigate(['/agents', id]);
+  }
+  getSingleCard(){
+    this.dashboardService.singleCard().subscribe({
+      next:(res)=>{
+        console.log(res)
+        this.allProperties=res.total_properties;
+        this.cdr.detectChanges();
+        this.cdr.markForCheck();
+      },
+      error:(err)=>{console.error(err)}
+    })
+  }
+  getTopAgents(){
+    this.dashboardService.getTopAgents().subscribe({
+      next:(res)=>{
+        console.log(res)
+      },
+      error:(err)=>{console.error(err)}
+    })
   }
 }
