@@ -256,6 +256,22 @@
 }
 
 /* ---- AGENTS PANEL ---- */
+.db-agents-loading{
+  background: #ccefff4b;
+  border-radius: 16px;
+  border: 1px solid #ccefff;
+  color: #1b3160;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.db-agents-loading p{
+  font-size: 14px;
+  font-weight: 600;
+  color: #1b3160;
+  margin: 0;
+}
 .db-agents-panel,
 .db-transactions-panel,
 .db-properties-panel {
@@ -376,11 +392,10 @@
 
 .db-star {
   font-size: 13px;
-  color: #e2e8f0;
-}
-
-.db-star.filled {
-  color: #f5a623;
+  background: linear-gradient(to right, #f5a623 var(--star-fill), #e2e8f0 var(--star-fill));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .db-agent-rating {

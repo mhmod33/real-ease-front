@@ -4,6 +4,8 @@ import 'highcharts/modules/map';
 import { Router, RouterLink } from '@angular/router';
 import { DashboardService } from '../../services/dashboard.service';
 import {ChangeDetectorRef} from '@angular/core';
+import { TopAgentsResponse } from '../../models/top-agents.model';
+import { RecentTransactionsResponse } from '../../models/recent-transactions.model';
 @Component({
   selector: 'app-dashboard',
   imports: [RouterLink],
@@ -11,6 +13,8 @@ import {ChangeDetectorRef} from '@angular/core';
   styleUrl: './dashboard.css',
 })
 export class Dashboard {
+  readonly ratingStars = [1, 2, 3, 4, 5];
+  topAgentsLoading: boolean = false;
   kpiCards:{
     "totalRevenue": 0,
     "totalClients": 0,
@@ -20,8 +24,10 @@ export class Dashboard {
     "totalClients": 0,
     "realEstateForSale": 0
   }
-
+  topAgents:TopAgentsResponse={'message': '', 'data': []};
   allProperties: number = 0;
+  recentTransactions:RecentTransactionsResponse={'message': '', 'data': []};
+  recentTransactionsLoading: boolean = false;
 
   constructor(private router: Router,
     private dashboardService:DashboardService,
@@ -208,6 +214,8 @@ export class Dashboard {
   ngOnInit(){
     this.getKpiCard();
     this.getSingleCard();
+    this.getTopAgents();
+    this.getRecentTransactions();
   }
   getKpiCard(){
     this.dashboardService.kpiCards().subscribe({
@@ -219,13 +227,19 @@ export class Dashboard {
       error:(err)=>{console.error(err)}
     })
   }
-  goToAgent(id: string): void {
+  goToAgent(id: number): void {
     this.router.navigate(['/agents', id]);
+  }
+  getStarFill(rating: unknown, starIndex: number): string {
+    const numericRating = Number(rating);
+    const fill = Number.isFinite(numericRating)
+      ? Math.max(0, Math.min(1, numericRating - starIndex + 1))
+      : 0;
+    return `${fill * 100}%`;
   }
   getSingleCard(){
     this.dashboardService.singleCard().subscribe({
       next:(res)=>{
-        console.log(res)
         this.allProperties=res.total_properties;
         this.cdr.detectChanges();
         this.cdr.markForCheck();
@@ -234,9 +248,25 @@ export class Dashboard {
     })
   }
   getTopAgents(){
+    this.topAgentsLoading = true;
     this.dashboardService.getTopAgents().subscribe({
+
       next:(res)=>{
-        console.log(res)
+        this.topAgents=res;
+        this.topAgentsLoading = false;
+        this.cdr.detectChanges();
+        this.cdr.markForCheck();
+      },
+      error:(err)=>{console.error(err)}
+    })
+  }
+  getRecentTransactions(){
+    this.recentTransactionsLoading = true;
+    this.dashboardService.getRecentTransactions().subscribe({
+      next:(res)=>{
+        this.recentTransactions = res;
+        this.recentTransactionsLoading = false;
+        this.cdr.detectChanges();
       },
       error:(err)=>{console.error(err)}
     })

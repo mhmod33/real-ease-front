@@ -2,6 +2,8 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import {environment} from '../../environments/environment';
 import {Observable} from 'rxjs';
+import { TopAgentsResponse } from '../models/top-agents.model';
+import { RecentTransactionsResponse } from '../models/recent-transactions.model';
 @Injectable({
   providedIn: 'root',
 })
@@ -17,7 +19,10 @@ export class DashboardService {
   singleCard():Observable<any>{
     return this.http.get<any>(`${this.apiUrl}dashboard/properties-overview-card`);
   }
-  getTopAgents():Observable<any>{
-    return this.http.get<any>(`${this.apiUrl}dashboard/top-agents`);
+  getTopAgents():Observable<TopAgentsResponse>{
+    return this.http.get<TopAgentsResponse>(`${this.apiUrl}dashboard/top-agents`);
+  }
+  getRecentTransactions():Observable<RecentTransactionsResponse>{
+    return this.http.get<RecentTransactionsResponse>(`${this.apiUrl}orders/recent`);
   }
 }
