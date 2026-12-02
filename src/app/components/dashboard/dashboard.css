@@ -272,6 +272,16 @@
   color: #1b3160;
   margin: 0;
 }
+.db-transactions-loading{
+  background: #ccefff4b;
+  border-radius: 16px;
+  border: 1px solid #ccefff;
+  color: #1b3160;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 .db-agents-panel,
 .db-transactions-panel,
 .db-properties-panel {
@@ -280,7 +290,9 @@
   padding: 20px;
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
 }
-
+.db-properties-panel, .db-transactions-panel{
+  height: 100%;
+}
 .db-chart-panel {
   background: #fff;
   border-radius: 16px;
@@ -341,7 +353,26 @@
 .db-agent-item.db-agent-active {
   border: 2px solid #2c6ae5;
 }
-
+.db-agent-item.db-agent-active:hover {
+  box-shadow: 0 4px 12px rgba(44, 106, 229, 0.15);
+  border-color: #2c6ae5;
+}
+.db-status-negotiating{
+  background: #4361ee;
+  color: #ffffff;
+}
+.db-status-cancelled{
+  background: #e03c3c;
+  color: #ffffff;
+}
+.db-status-completed{
+  background: #0fb67a;
+  color: #ffffff;
+}
+.db-status-pending{
+  background: #e75a29;
+  color: #ffffff;
+}
 .db-agent-item.db-agent-active::after {
   content: '';
   position: absolute;

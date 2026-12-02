@@ -144,21 +144,31 @@
         <h2 class="db-panel-title">المعاملات الأخيرة</h2>
         <a routerLink="/orders" class="db-panel-link"> كل الطلبات←</a>
       </div>
-      <div class="db-transactions-list">
-        @for(rt of recentTransactions.data; track rt){
-          <!-- Transaction 1 -->
-          <div class="db-tx-item">
-            <div class="db-tx-photo">
-              <img src="images/image 11.png" alt="property" />
+      @if(recentTransactions.data.length > 0 && !recentTransactionsLoading){
+        <div class="db-transactions-list">
+          @for(rt of recentTransactions.data; track rt){
+            <!-- Transaction 1 -->
+            <div class="db-tx-item">
+              <div class="db-tx-photo">
+                <img src="images/image 11.png" alt="property" />
+              </div>
+            <div class="db-tx-date">{{rt.order_number}}</div>
+            <div class="db-tx-date">{{rt.created_at | date:'yyyy-MM-dd'}}</div>
+            <div class="db-tx-name">{{rt.client.name}}</div>
+            <div class="db-tx-amount">{{rt.property.price}}</div>
+            <div class="db-tx-type">{{rt.property.name}}</div>
+            <div class="db-tx-status" [ngClass]="{'db-status-completed': rt.status === 'completed', 'db-status-negotiating': rt.status === 'negotiating', 'db-status-cancelled': rt.status === 'cancelled', 'db-status-pending': rt.status === 'pending'}">
+              {{rt.status==='paid'?'مدفوع':rt.status==='negotiating'?'تحت التفاوض':rt.status==='canceled'?'ملغي':rt.status==='pending'?'قيد الانتظار':rt.status==='unpaid'?'غير مدفوع':'مكتمل'}}
             </div>
-          <div class="db-tx-date">{{rt.created_at}}</div>
-          <div class="db-tx-name">{{rt.client.name}}</div>
-          <div class="db-tx-amount">{{rt.property.price}}</div>
-          <div class="db-tx-type">مأجر</div>
-          <div class="db-tx-status db-status-paid">تم الدفع</div>
+          </div>
+        }
         </div>
       }
-      </div>
+      @else{
+        <div class="db-transactions-loading">
+          <p>جارٍ تحميل المعاملات الأخيرة...</p>
+        </div>
+      }
     </div>
 
     <!-- Best Properties -->

@@ -6,9 +6,10 @@ import { DashboardService } from '../../services/dashboard.service';
 import {ChangeDetectorRef} from '@angular/core';
 import { TopAgentsResponse } from '../../models/top-agents.model';
 import { RecentTransactionsResponse } from '../../models/recent-transactions.model';
+import { DatePipe, NgClass } from '@angular/common';
 @Component({
   selector: 'app-dashboard',
-  imports: [RouterLink],
+  imports: [RouterLink, DatePipe, NgClass],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css',
 })
@@ -28,7 +29,6 @@ export class Dashboard {
   allProperties: number = 0;
   recentTransactions:RecentTransactionsResponse={'message': '', 'data': []};
   recentTransactionsLoading: boolean = false;
-
   constructor(private router: Router,
     private dashboardService:DashboardService,
     private cdr: ChangeDetectorRef
