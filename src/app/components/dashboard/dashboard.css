@@ -272,7 +272,7 @@
   color: #1b3160;
   margin: 0;
 }
-.db-transactions-loading{
+.db-transactions-loading, .db-properties-loading{
   background: #ccefff4b;
   border-radius: 16px;
   border: 1px solid #ccefff;
@@ -614,23 +614,26 @@
 }
 
 .db-prop-badge {
-  width: 65px;
+  min-width: 65px;
   flex-shrink: 0;
   font-size: 12px;
   font-weight: 600;
-  padding: 4px 8px;
-  border-radius: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
   text-align: center;
+  border: 1px solid transparent;
 }
 
 .db-badge-sale {
-  background: #e8f5e9;
-  color: #2e7d32;
+  background: #eaf5ee;
+  color: #25844e;
+  border-color: #d1eadb;
 }
 
 .db-badge-rent {
-  background: #e3f2fd;
-  color: #1565c0;
+  background: #edf3fb;
+  color: #3d67a7;
+  border-color: #d8e5f5;
 }
 
 .db-prop-price {
@@ -642,26 +645,39 @@
   text-align: center;
 }
 
-.db-prop-discount {
-  width: 90px;
+.db-prop-status {
+  min-width: 90px;
   flex-shrink: 0;
   font-size: 11px;
   font-weight: 600;
-  padding: 5px 8px;
-  border-radius: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
   text-align: center;
+  border: 1px solid transparent;
 }
 
-.db-discount-yes {
-  border: 1px solid #52c41a;
-  background: #f6ffed;
-  color: #388e3c;
+.db-status-available {
+  background: #edf8f1;
+  color: #25844e;
+  border-color: #d1eadb;
 }
 
-.db-discount-no {
-  border: 1px solid #f5222d;
-  background: #fff1f0;
-  color: #c62828;
+.db-status-prop-pending {
+  background: #fff5e8;
+  color: #b86e24;
+  border-color: #f6dfbf;
+}
+
+.db-status-rented {
+  background: #edf3fb;
+  color: #3d67a7;
+  border-color: #d8e5f5;
+}
+
+.db-status-sold {
+  background: #f9ecec;
+  color: #ad4d52;
+  border-color: #efd2d3;
 }
 
 /* ================================================

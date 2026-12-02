@@ -6,6 +6,7 @@ import { DashboardService } from '../../services/dashboard.service';
 import {ChangeDetectorRef} from '@angular/core';
 import { TopAgentsResponse } from '../../models/top-agents.model';
 import { RecentTransactionsResponse } from '../../models/recent-transactions.model';
+import { TopPropertiesResponse } from '../../models/top-properties.model';
 import { DatePipe, NgClass } from '@angular/common';
 @Component({
   selector: 'app-dashboard',
@@ -27,8 +28,10 @@ export class Dashboard {
   }
   topAgents:TopAgentsResponse={'message': '', 'data': []};
   allProperties: number = 0;
+  topProperties:TopPropertiesResponse={'message': '', 'data': []};
   recentTransactions:RecentTransactionsResponse={'message': '', 'data': []};
   recentTransactionsLoading: boolean = false;
+  topPropertiesLoading: boolean = false;
   constructor(private router: Router,
     private dashboardService:DashboardService,
     private cdr: ChangeDetectorRef
@@ -216,6 +219,7 @@ export class Dashboard {
     this.getSingleCard();
     this.getTopAgents();
     this.getRecentTransactions();
+    this.getTopProperties();
   }
   getKpiCard(){
     this.dashboardService.kpiCards().subscribe({
@@ -266,6 +270,17 @@ export class Dashboard {
       next:(res)=>{
         this.recentTransactions = res;
         this.recentTransactionsLoading = false;
+        this.cdr.detectChanges();
+      },
+      error:(err)=>{console.error(err)}
+    })
+  }
+  getTopProperties(){
+    this.topPropertiesLoading = true;
+    this.dashboardService.getTopProperties().subscribe({
+      next:(res)=>{
+        this.topProperties = res;
+        this.topPropertiesLoading = false;
         this.cdr.detectChanges();
       },
       error:(err)=>{console.error(err)}

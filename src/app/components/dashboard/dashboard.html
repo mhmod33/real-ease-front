@@ -177,65 +177,44 @@
         <h2 class="db-panel-title">افضل العقارات</h2>
         <a routerLink="/properties" class="db-panel-link"> كل العقارات←</a>
       </div>
+      @if(topProperties.data.length > 0 && !topPropertiesLoading){
       <div class="db-properties-list">
-
+        @for(prop of topProperties.data; track prop){
         <!-- Property 1 -->
         <div class="db-prop-item">
           <div class="db-prop-photo">
             <img src="images/image-1.png" alt="فيلا مميزة علي البحر" />
           </div>
           <div class="db-prop-info">
-            <div class="db-prop-name">فيلا مميزة علي البحر</div>
-            <div class="db-prop-location">مصر، الساحل الشمالي</div>
+            <div class="db-prop-name">{{prop.name}}</div>
+            <div class="db-prop-location">{{prop.location}}</div>
           </div>
-          <div class="db-prop-badge db-badge-sale">للبيع</div>
-          <div class="db-prop-price">$1570</div>
-          <div class="db-prop-discount db-discount-yes">خصم 20%</div>
+          <div class="db-prop-badge" [ngClass]="{
+            'db-badge-sale': prop.type === 'sale',
+            'db-badge-rent': prop.type === 'rent'
+          }">{{prop.type}}</div>
+          <div class="db-prop-price">${{prop.price}}</div>
+          <div class="db-prop-rating">
+          @for (star of ratingStars; track star) {
+                    <span class="db-star" [style.--star-fill]="getStarFill(prop.rate, star)">★</span>
+                  }  
+          </div>
+          <div class="db-prop-status" [ngClass]="{
+            'db-status-available': prop.status === 'available',
+            'db-status-prop-pending': prop.status === 'pending',
+            'db-status-rented': prop.status === 'rented',
+            'db-status-sold': prop.status === 'sold'
+          }">{{prop.status==='available'?'متاح':prop.status==='pending'?'قيد الانتظار':prop.status==='rented'?'مُستأجر':prop.status==='sold'?'مباع':''}}</div>
         </div>
-
-        <!-- Property 2 -->
-        <div class="db-prop-item">
-          <div class="db-prop-photo">
-            <img src="images/image-2.png" alt="شقة فاخرة" />
-          </div>
-          <div class="db-prop-info">
-            <div class="db-prop-name">شقة فاخرة</div>
-            <div class="db-prop-location">السعودية، جدة</div>
-          </div>
-          <div class="db-prop-badge db-badge-sale">للبيع</div>
-          <div class="db-prop-price">$6470</div>
-          <div class="db-prop-discount db-discount-no">لا يوجد خصم</div>
-        </div>
-
-        <!-- Property 3 -->
-        <div class="db-prop-item">
-          <div class="db-prop-photo">
-            <img src="images/image-3.png" alt="منزل مع إطلالة مميزة" />
-          </div>
-          <div class="db-prop-info">
-            <div class="db-prop-name">منزل مع إطلالة مميزة</div>
-            <div class="db-prop-location">فلسطين، غزة</div>
-          </div>
-          <div class="db-prop-badge db-badge-rent">للإيجار</div>
-          <div class="db-prop-price">$7890</div>
-          <div class="db-prop-discount db-discount-yes">خصم 40%</div>
-        </div>
-
-        <!-- Property 4 -->
-        <div class="db-prop-item">
-          <div class="db-prop-photo">
-            <img src="images/image.png" alt="بنتهاوس راقٍ" />
-          </div>
-          <div class="db-prop-info">
-            <div class="db-prop-name">بنتهاوس راقٍ</div>
-            <div class="db-prop-location">الإمارات، دبي</div>
-          </div>
-          <div class="db-prop-badge db-badge-sale">للبيع</div>
-          <div class="db-prop-price">$2450</div>
-          <div class="db-prop-discount db-discount-no">لا يوجد خصم</div>
-        </div>
+      }
 
       </div>
+      }
+      @else{
+        <div class="db-properties-loading">
+          <p>جارٍ تحميل افضل العقارات...</p>
+        </div>
+      }
     </div>
 
   </div>

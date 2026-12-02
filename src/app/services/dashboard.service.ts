@@ -4,6 +4,7 @@ import {environment} from '../../environments/environment';
 import {Observable} from 'rxjs';
 import { TopAgentsResponse } from '../models/top-agents.model';
 import { RecentTransactionsResponse } from '../models/recent-transactions.model';
+import { TopPropertiesResponse } from '../models/top-properties.model';
 @Injectable({
   providedIn: 'root',
 })
@@ -24,5 +25,8 @@ export class DashboardService {
   }
   getRecentTransactions():Observable<RecentTransactionsResponse>{
     return this.http.get<RecentTransactionsResponse>(`${this.apiUrl}orders/recent`);
+  }
+  getTopProperties():Observable<TopPropertiesResponse>{
+    return this.http.get<TopPropertiesResponse>(`${this.apiUrl}dashboard/top-properties`);
   }
 }
