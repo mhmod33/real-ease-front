@@ -190,8 +190,12 @@
             <div class="db-prop-location">{{prop.location}}</div>
           </div>
           <div class="db-prop-badge" [ngClass]="{
-            'db-badge-sale': prop.type === 'sale',
-            'db-badge-rent': prop.type === 'rent'
+            'db-badge-apartment': prop.type === 'apartment',
+            'db-badge-house': prop.type === 'house',
+            'db-badge-condo': prop.type === 'condo',
+            'db-badge-land': prop.type === 'land',
+            'db-badge-commercial': prop.type === 'commercial',
+            'db-badge-other': prop.type === 'other'
           }">{{prop.type}}</div>
           <div class="db-prop-price">${{prop.price}}</div>
           <div class="db-prop-rating">

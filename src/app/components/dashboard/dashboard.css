@@ -624,16 +624,40 @@
   border: 1px solid transparent;
 }
 
-.db-badge-sale {
+.db-badge-apartment {
   background: #eaf5ee;
   color: #25844e;
   border-color: #d1eadb;
 }
 
-.db-badge-rent {
+.db-badge-house {
+  background: #f7edf8;
+  color: #8a4d91;
+  border-color: #ead8ed;
+}
+
+.db-badge-condo {
   background: #edf3fb;
   color: #3d67a7;
   border-color: #d8e5f5;
+}
+
+.db-badge-land {
+  background: #f7f1df;
+  color: #92702d;
+  border-color: #eadfb9;
+}
+
+.db-badge-commercial {
+  background: #fff0e8;
+  color: #b45f35;
+  border-color: #f3d4c3;
+}
+
+.db-badge-other {
+  background: #f0f2f5;
+  color: #68758a;
+  border-color: #dfe3e9;
 }
 
 .db-prop-price {
