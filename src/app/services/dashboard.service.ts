@@ -5,6 +5,7 @@ import {Observable} from 'rxjs';
 import { TopAgentsResponse } from '../models/top-agents.model';
 import { RecentTransactionsResponse } from '../models/recent-transactions.model';
 import { TopPropertiesResponse } from '../models/top-properties.model';
+import { PropertiesLocationMapResponse } from '../models/properties-location-map';
 @Injectable({
   providedIn: 'root',
 })
@@ -28,5 +29,8 @@ export class DashboardService {
   }
   getTopProperties():Observable<TopPropertiesResponse>{
     return this.http.get<TopPropertiesResponse>(`${this.apiUrl}dashboard/top-properties`);
+  }
+  getPropertyLocationMap():Observable<PropertiesLocationMapResponse>{
+    return this.http.get<PropertiesLocationMapResponse>(`${this.apiUrl}dashboard/properties-location-map`);
   }
 }

@@ -227,61 +227,29 @@
   <div class="db-map-section">
 
     
-
+    @if(propertiesLocationMap.top_locations.length > 0 && !propertiesLocationMapLoading){
     <!-- Country Stats Panel -->
     <div class="db-country-panel">
       <h2 class="db-section-title">خريطة مواقع العقارات</h2>
-
-      <div class="db-country-item">
-        <div class="db-country-info">
-          <span class="db-country-name">المملكة العربية السعودية</span>
-          <span class="db-country-units">823 وحدة</span>
+      @for(location of propertiesLocationMap.top_locations; track location){
+        <div class="db-country-item">
+          <div class="db-country-info">
+            <span class="db-country-name">{{location.location}}</span>
+            <span class="db-country-units">{{location.top_properties}} وحدة</span>
+          </div>
+          <div class="db-country-bar-wrap">
+            <div class="db-country-bar" [style.width.%]="(location.top_properties / getMaxTopProperties()) * 100"></div>
+          </div>
         </div>
-        <div class="db-country-bar-wrap">
-          <div class="db-country-bar" style="width: 82%"></div>
-        </div>
-      </div>
-
-      <div class="db-country-item">
-        <div class="db-country-info">
-          <span class="db-country-name">البحرين</span>
-          <span class="db-country-units">653 وحدة</span>
-        </div>
-        <div class="db-country-bar-wrap">
-          <div class="db-country-bar" style="width: 65%"></div>
-        </div>
-      </div>
-
-      <div class="db-country-item">
-        <div class="db-country-info">
-          <span class="db-country-name">الامارات العربية المتحدة</span>
-          <span class="db-country-units">1012 وحدة</span>
-        </div>
-        <div class="db-country-bar-wrap">
-          <div class="db-country-bar db-bar-dark" style="width: 100%"></div>
-        </div>
-      </div>
-
-      <div class="db-country-item">
-        <div class="db-country-info">
-          <span class="db-country-name">المغرب</span>
-          <span class="db-country-units">212 وحدة</span>
-        </div>
-        <div class="db-country-bar-wrap">
-          <div class="db-country-bar" style="width: 61%"></div>
-        </div>
-      </div>
-      <div class="db-country-item">
-        <div class="db-country-info">
-          <span class="db-country-name">مصر</span>
-          <span class="db-country-units">121 وحدة</span>
-        </div>
-        <div class="db-country-bar-wrap">
-          <div class="db-country-bar" style="width: 21%"></div>
-        </div>
-      </div>
-
+      }
+      
     </div>
+    }
+    @else{
+      <div class="db-country-loading">
+        <p>جارٍ تحميل خريطة مواقع العقارات...</p>
+      </div>
+    }
     <!-- Map Panel -->
     <div class="db-map-panel">
       <div id="container"></div>

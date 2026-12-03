@@ -8,6 +8,7 @@ import { TopAgentsResponse } from '../../models/top-agents.model';
 import { RecentTransactionsResponse } from '../../models/recent-transactions.model';
 import { TopPropertiesResponse } from '../../models/top-properties.model';
 import { DatePipe, NgClass } from '@angular/common';
+import { PropertiesLocationMapResponse } from '../../models/properties-location-map';
 @Component({
   selector: 'app-dashboard',
   imports: [RouterLink, DatePipe, NgClass],
@@ -30,8 +31,11 @@ export class Dashboard {
   allProperties: number = 0;
   topProperties:TopPropertiesResponse={'message': '', 'data': []};
   recentTransactions:RecentTransactionsResponse={'message': '', 'data': []};
+  propertiesLocationMap:PropertiesLocationMapResponse={'message': '', 'top_locations': [], 'markers': []};
   recentTransactionsLoading: boolean = false;
   topPropertiesLoading: boolean = false;
+  propertiesLocationMapLoading: boolean = false;
+
   constructor(private router: Router,
     private dashboardService:DashboardService,
     private cdr: ChangeDetectorRef
@@ -220,6 +224,7 @@ export class Dashboard {
     this.getTopAgents();
     this.getRecentTransactions();
     this.getTopProperties();
+    this.getPropertyLocationMap();
   }
   getKpiCard(){
     this.dashboardService.kpiCards().subscribe({
@@ -286,4 +291,23 @@ export class Dashboard {
       error:(err)=>{console.error(err)}
     })
   }
+  getPropertyLocationMap(){
+    this.propertiesLocationMapLoading = true;
+    this.dashboardService.getPropertyLocationMap().subscribe({
+      next:(res)=>{
+        this.propertiesLocationMapLoading = false;
+        this.propertiesLocationMap = res;
+        this.cdr.detectChanges();
+      },
+      error:(err)=>{console.error(err)}
+    })
+  }
+  getMaxTopProperties(): number {
+    if (!this.propertiesLocationMap.top_locations || this.propertiesLocationMap.top_locations.length === 0) {
+      return 0;
+    }
+    return Math.max(...this.propertiesLocationMap.top_locations.map((loc) => loc.top_properties));
+  }
 }
+
+      

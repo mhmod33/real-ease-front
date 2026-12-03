@@ -272,7 +272,7 @@
   color: #1b3160;
   margin: 0;
 }
-.db-transactions-loading, .db-properties-loading{
+.db-transactions-loading, .db-properties-loading,.db-country-loading{
   background: #ccefff4b;
   border-radius: 16px;
   border: 1px solid #ccefff;
