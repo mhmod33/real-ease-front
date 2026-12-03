@@ -62,8 +62,9 @@ export class EditPropertyModal implements OnChanges {
         this.isSaving = false;
         this.save.emit(updated);
       },
-      error: () => {
+      error: (err) => {
         this.isSaving = false;
+        console.error('Error saving property:', err);
         this.saveError = 'تعذر حفظ التعديلات. يرجى المحاولة مرة أخرى.';
       },
     });
