@@ -9,6 +9,7 @@ import { RecentTransactionsResponse } from '../../models/recent-transactions.mod
 import { TopPropertiesResponse } from '../../models/top-properties.model';
 import { DatePipe, NgClass } from '@angular/common';
 import { PropertiesLocationMapResponse } from '../../models/properties-location-map';
+import { LineChartCardResponse } from '../../models/line-chart';
 @Component({
   selector: 'app-dashboard',
   imports: [RouterLink, DatePipe, NgClass],
@@ -32,8 +33,14 @@ export class Dashboard {
   topProperties:TopPropertiesResponse={'message': '', 'data': []};
   recentTransactions:RecentTransactionsResponse={'message': '', 'data': []};
   propertiesLocationMap:PropertiesLocationMapResponse={'message': '', 'top_locations': [], 'markers': []};
+  lineChartCard:LineChartCardResponse={'message': '', 'data': []};
+
+  chartRevenue: number[] = [];
+  chartSales: number[] = [];
+
   recentTransactionsLoading: boolean = false;
   topPropertiesLoading: boolean = false;
+  lineChartLoading: boolean = false;
   propertiesLocationMapLoading: boolean = false;
 
   constructor(private router: Router,
@@ -207,16 +214,16 @@ export class Dashboard {
     {
       name: 'الايرادات',
       color: '#E8923A',
-      data: [15, 105, 30, 130, 70, 80, 100, 160, 90, 100, 95,115]
+      data: this.chartRevenue 
     },
     {
       name: 'اجمالي المبيعات',
       color: '#1B3A6B',
-      data: [7, 30, 90, 55, 80, 80, 90, 75, 35, 75, 60, 50]
+      data: this.chartSales
     }
-]
-});
-})();
+          ]
+            });
+  })();
   }
   ngOnInit(){
     this.getKpiCard();
@@ -225,6 +232,7 @@ export class Dashboard {
     this.getRecentTransactions();
     this.getTopProperties();
     this.getPropertyLocationMap();
+    this.getLineChart();
   }
   getKpiCard(){
     this.dashboardService.kpiCards().subscribe({
@@ -307,6 +315,24 @@ export class Dashboard {
       return 0;
     }
     return Math.max(...this.propertiesLocationMap.top_locations.map((loc) => loc.top_properties));
+  }
+  getLineChart(){
+    this.lineChartLoading = true;
+
+    this.dashboardService.getLineChart().subscribe({
+      next:(res)=>{
+        this.lineChartLoading = false;
+        this.lineChartCard = res;
+        this.chartRevenue = this.lineChartCard.data.map((item) => item.totalRevenue);
+        this.chartSales = this.lineChartCard.data.map((item) => item.Sales);
+        console.log('Line Chart Sales:', this.chartSales);
+        console.log('Line Chart Revenue:', this.chartRevenue);
+
+        console.log('Line Chart Data:', this.lineChartCard.data);
+        this.cdr.detectChanges();
+      },
+      error:(err)=>{console.error(err)}
+    })
   }
 }
 
