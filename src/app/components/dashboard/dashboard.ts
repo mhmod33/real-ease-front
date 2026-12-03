@@ -158,71 +158,6 @@ export class Dashboard {
           ]
       }]
     });
-  (Highcharts as any).mapChart('container-chart', {
-  chart: {
-    type: 'spline',
-    backgroundColor: '#ffffff'
-  },
-  title: { text: '' },
-  subtitle: { text: '' },
-
-  xAxis: {
-    categories: ['يناير','فبراير','مارس','ابريل','مايو','يونيو','يوليو','اغسطس','سبتمبر','اكتوبر','نوفمبر','ديسمبر'],
-    reversed: true,
-    lineColor: 'transparent',
-    tickColor: 'transparent',
-    labels: {
-      style: { color: '#999', fontSize: '12px' }
-    }
-  },
-
-  yAxis: {
-    title: { text: '' },
-    opposite: true,       
-    gridLineDashStyle: 'Dot',
-    gridLineColor: '#cccccc',
-    labels: {
-      style: { color: '#999' }
-    }
-  },
-
-  legend: {
-    enabled: true,
-    align: 'center',
-    verticalAlign: 'bottom',
-    symbolWidth: 30,
-    itemStyle: { color: '#555', fontWeight: 'normal' }
-  },
-
-  tooltip: { enabled: false },
-
-  plotOptions: {
-    spline: {
-      lineWidth: 5.5,
-      marker: { enabled: false },
-      shadow: {
-        color: 'rgba(0,0,0,0.15)',
-        offsetX: 0,
-        offsetY: 4,
-        opacity: 0.3,
-        width: 8
-      }
-    }
-  },
-
-  series: [
-    {
-      name: 'الايرادات',
-      color: '#E8923A',
-      data: this.chartRevenue 
-    },
-    {
-      name: 'اجمالي المبيعات',
-      color: '#1B3A6B',
-      data: this.chartSales
-    }
-          ]
-            });
   })();
   }
   ngOnInit(){
@@ -329,6 +264,67 @@ export class Dashboard {
         console.log('Line Chart Revenue:', this.chartRevenue);
 
         console.log('Line Chart Data:', this.lineChartCard.data);
+        Highcharts.chart('container-chart', {
+          chart: {
+            type: 'spline',
+            backgroundColor: '#ffffff'
+          },
+          title: { text: '' },
+          subtitle: { text: '' },
+          xAxis: {
+            categories: this.lineChartCard.data.map((item) => item.month),
+            reversed: true,
+            lineColor: 'transparent',
+            tickColor: 'transparent',
+            labels: {
+              style: { color: '#999', fontSize: '12px' }
+            }
+          },
+          yAxis: {
+            title: { text: '' },
+            opposite: true,
+            gridLineDashStyle: 'Dot',
+            gridLineColor: '#cccccc',
+            labels: {
+              style: { color: '#999' }
+            }
+          },
+          legend: {
+            enabled: true,
+            align: 'center',
+            verticalAlign: 'bottom',
+            symbolWidth: 30,
+            itemStyle: { color: '#555', fontWeight: 'normal' }
+          },
+          tooltip: { enabled: false },
+          plotOptions: {
+            spline: {
+              lineWidth: 5.5,
+              marker: { enabled: false },
+              shadow: {
+                color: 'rgba(0,0,0,0.15)',
+                offsetX: 0,
+                offsetY: 4,
+                opacity: 0.3,
+                width: 8
+              }
+            }
+          },
+          series: [
+            {
+              type: 'spline',
+              name: 'الايرادات',
+              color: '#E8923A',
+              data: this.chartRevenue
+            },
+            {
+              type: 'spline',
+              name: 'اجمالي المبيعات',
+              color: '#1B3A6B',
+              data: this.chartSales
+            }
+          ]
+        });
         this.cdr.detectChanges();
       },
       error:(err)=>{console.error(err)}
